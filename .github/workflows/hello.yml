@@ -2,7 +2,7 @@ name: Hello World
 on: workflow_dispatch
 jobs:
   hello:
-   runs-on: ubuntu_latest
+   runs-on: ubuntu-latest
    steps: 
      - name: Hello step
        run: echo "WELCOME TO GITHUB ACTIONS"
