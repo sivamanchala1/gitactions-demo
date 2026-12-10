@@ -1,20 +1,11 @@
-name: Use Docker secret
-
-on:
-  push:
-    branches: [main]
-
+name: GitHub Action Demo
+on: push
 jobs:
-  hello:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check secret is configured
-        env:
-          MY_DOCKER: ${{ secrets.MY_DOCKER }}
-        run: |
-          if [ -n "$MY_DOCKER" ]; then
-            echo "MY_DOCKER is available"
-          else
-            echo "MY_DOCKER is not set"
-            exit 1
-          fi
+  action-demo:
+   runs-on: ubuntu-latest
+  steps:
+    - name: Checkout the code
+      uses: actions/checkoutv4
+    - name: print index.html file
+    run: cat index.html
+  
