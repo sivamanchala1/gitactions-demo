@@ -1,13 +1,11 @@
-name: Hello World
 on: workflow_dispatch
+
 jobs:
   hello:
-   runs-on: ubuntu-latest
-   steps: 
-     - name: Hello step
-       run: |
-          echo "WELCOME TO GITHUB ACTIONS 1"
-          echo "WELCOME TO GITHUB ACTIONS 2"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Greet
+        run: echo "WELCOME TO GITHUB ACTIONS, ${{ vars.MY_NAME }}"
        
      
   
