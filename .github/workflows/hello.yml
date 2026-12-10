@@ -3,7 +3,7 @@ on: push
 jobs:
   action-demo:
    runs-on: ubuntu-latest
-  steps:
+   steps:
     - name: Checkout the code
       uses: actions/checkoutv4
     - name: print index.html file
