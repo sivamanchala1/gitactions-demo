@@ -1,13 +1,20 @@
-on: workflow_dispatch
+name: Use Docker secret
+
+on:
+  push:
+    branches: [main]
 
 jobs:
   hello:
     runs-on: ubuntu-latest
     steps:
-      - name: Greet
-        run: echo "WELCOME TO GITHUB ACTIONS, ${{ vars.MY_NAME }}"
-       
-     
-  
-  
-
+      - name: Check secret is configured
+        env:
+          MY_DOCKER: ${{ secrets.MY_DOCKER }}
+        run: |
+          if [ -n "$MY_DOCKER" ]; then
+            echo "MY_DOCKER is available"
+          else
+            echo "MY_DOCKER is not set"
+            exit 1
+          fi
